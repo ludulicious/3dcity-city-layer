@@ -1,0 +1,77 @@
+@import "tailwindcss";
+@import "@nuxt/ui";
+@source "../..";
+
+:root {
+  color-scheme: dark;
+  --city-bg: #0d1117;
+  --city-card: #161b22;
+  --city-line: #30363d;
+  --city-text: #e6edf3;
+  --city-muted: #9aa7b4;
+  --city-accent: #ffb454;
+  --city-accent-hover: #ffc478;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+html,
+body {
+  margin: 0;
+  background-color: var(--city-bg);
+  color: var(--city-text);
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  line-height: 1.6;
+}
+
+.city-hero-prose p {
+  margin: 0;
+  font-size: clamp(17px, 2.4vw, 22px);
+  color: #f0f3f6;
+  max-width: 620px;
+  text-shadow: 0 1px 12px #000;
+}
+
+.city-prose {
+  color: var(--city-text);
+}
+
+.city-prose h2 {
+  margin-top: 2rem;
+  margin-bottom: 0.75rem;
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.city-prose h3 {
+  margin-top: 1.5rem;
+  margin-bottom: 0.5rem;
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+.city-prose p,
+.city-prose ul,
+.city-prose ol {
+  margin: 0.75rem 0;
+  color: var(--city-muted);
+}
+
+.city-prose a {
+  color: var(--city-accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.city-prose ul {
+  list-style: disc;
+  padding-left: 1.4rem;
+}
+
+.city-prose ol {
+  list-style: decimal;
+  padding-left: 1.4rem;
+}
