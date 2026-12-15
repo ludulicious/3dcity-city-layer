@@ -36,18 +36,26 @@ useSeoMeta({
 </script>
 
 <template>
-  <div class="relative h-[100dvh] w-screen overflow-hidden bg-[#0d1117]">
-    <div class="fixed top-3 left-3 z-20 flex items-center gap-2 rounded-full border border-[#30363d] bg-[#0d1117]/85 p-1.5 backdrop-blur-md">
-      <UButton
-        :to="localePath('/')"
-        size="xs"
-        variant="ghost"
-        color="neutral"
-        icon="i-lucide-arrow-left"
-        class="rounded-full text-[#e6edf3] hover:text-[#ffb454]"
-      >
-        {{ home?.footer.backToSiteLabel || '3DCITY.LIVE' }}
-      </UButton>
+  <div class="flex h-[100dvh] w-screen flex-col overflow-hidden bg-[#0d1117]">
+    <header class="flex h-11 shrink-0 items-center justify-between gap-2 border-b border-[#30363d] bg-[#0d1117] px-3">
+      <div class="flex min-w-0 items-center gap-2.5">
+        <UButton
+          :to="localePath('/')"
+          size="xs"
+          variant="ghost"
+          color="neutral"
+          icon="i-lucide-arrow-left"
+          class="rounded-full text-[#e6edf3] hover:text-[#ffb454]"
+        >
+          {{ home?.footer.backToSiteLabel || '3DCITY.LIVE' }}
+        </UButton>
+        <span
+          v-if="home?.hero.heading"
+          class="hidden truncate text-xs font-medium text-[#8b949e] sm:inline"
+        >
+          {{ home.hero.heading }}
+        </span>
+      </div>
       <UButton
         :to="engineSrc"
         external
@@ -56,18 +64,18 @@ useSeoMeta({
         variant="soft"
         color="primary"
         trailing-icon="i-lucide-external-link"
-        class="rounded-full bg-[#ffb454]/15 text-[#ffb454] hover:bg-[#ffb454]/25"
+        class="shrink-0 rounded-full bg-[#ffb454]/15 text-[#ffb454] hover:bg-[#ffb454]/25"
       >
         {{ home?.footer.openDirectLabel || 'Fullscreen' }}
       </UButton>
-    </div>
+    </header>
 
     <iframe
       :src="engineSrc"
       :title="home?.hero.heading || '3DCITY.LIVE'"
       allow="fullscreen; geolocation; autoplay; gamepad"
       allowfullscreen
-      class="block h-full w-full border-0 bg-[#0d1117]"
+      class="block min-h-0 w-full flex-1 border-0 bg-[#0d1117]"
     />
   </div>
 </template>
